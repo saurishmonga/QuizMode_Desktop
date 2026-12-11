@@ -1,0 +1,69 @@
+{
+  "name": "quizmode-desktop",
+  "productName": "QuizMode",
+  "version": "1.1.0",
+  "description": "QuizMode desktop app: learn, practise, grow (Classes 6-12)",
+  "author": "Saurish Monga",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node build/make-icons.js",
+    "splash": "powershell -NoProfile -ExecutionPolicy Bypass -File build/build-splash.ps1",
+    "dist": "npm run icons && npm run splash && electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.saurishmonga.quizmode",
+    "productName": "QuizMode",
+    "copyright": "© 2026 Saurish Monga",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/splash",
+        "to": "splash",
+        "filter": ["QuizModeSplash.exe"]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": true,
+      "include": "build/installer.nsh",
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "QuizMode",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "QuizMode-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "QuizMode-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.34.0"
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "sharp@0.34.5": true
+  }
+}
